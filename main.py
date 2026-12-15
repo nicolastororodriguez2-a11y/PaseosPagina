@@ -1,5 +1,6 @@
 from fastapi import FastAPI,Body
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import modelo
 import controlador
 
@@ -89,3 +90,6 @@ def actualizar_cita(id:int,datos:dict=Body()):
 @app.delete("/citas/{id}")
 def eliminar_cita(id:int):
     return controlador.eliminar_cita_controlador(id)
+
+
+app.mount("/", StaticFiles(directory="vista", html=True), name="vista")

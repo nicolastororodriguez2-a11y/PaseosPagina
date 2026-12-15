@@ -170,7 +170,9 @@ bookingForm.addEventListener("submit", (event) => {
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
 // CRUD conectado con la API FastAPI del proyecto.
-const apiBase = "http://127.0.0.1:8001";
+const apiBase = ["localhost", "127.0.0.1"].includes(window.location.hostname) && window.location.port !== "8001"
+  ? "http://127.0.0.1:8001"
+  : "";
 let paseadoresActuales = [];
 let mascotasActuales = [];
 let citasActuales = [];
