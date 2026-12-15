@@ -259,7 +259,7 @@ function renderPaseadores() {
         <button type="button" data-action="edit-walker" data-id="${paseador.id}">Editar</button>
         <button type="button" data-action="delete-walker" data-id="${paseador.id}">Borrar</button>
       </div>
-    </article>`).join("") || '<p class="empty-list">Aún no hay paseadores registrados.</p>';
+    </article>`).join("") || `<p class="empty-list">${query ? "No encontramos paseadores con esa búsqueda." : "Aún no hay paseadores registrados."}</p>`;
 }
 
 function renderMascotas() {
@@ -276,7 +276,7 @@ function renderMascotas() {
         <button type="button" data-action="edit-pet" data-id="${mascota.id}">Editar</button>
         <button type="button" data-action="delete-pet" data-id="${mascota.id}">Borrar</button>
       </div>
-    </article>`).join("") || '<p class="empty-list">Aún no hay mascotas registradas.</p>';
+    </article>`).join("") || `<p class="empty-list">${query ? "No encontramos mascotas con esa búsqueda." : "Aún no hay mascotas registradas."}</p>`;
 
   const select = document.getElementById("citaMascota");
   const selected = select.value;
@@ -297,12 +297,12 @@ function renderCitas() {
     <article class="management-item">
       <p>${escapeHtml(mascotas.get(String(cita.mascota_id)) || "Mascota")}</p>
       <p>Paseador: ${escapeHtml(paseadores.get(String(cita.paseador_id)) || "Sin asignar")}</p>
-      <p>${escapeHtml(cita.fecha)} · ${escapeHtml(cita.estado)}</p>
+      <p>${escapeHtml(cita.fecha)} <span class="appointment-status status-${["pendiente", "confirmada", "completada", "cancelada"].includes(cita.estado) ? cita.estado : "pendiente"}">${escapeHtml(cita.estado)}</span></p>
       <div class="management-item-actions">
         <button type="button" data-action="edit-appointment" data-id="${cita.id}">Editar</button>
         <button type="button" data-action="delete-appointment" data-id="${cita.id}">Borrar</button>
       </div>
-    </article>`).join("") || '<p class="empty-list">Aún no hay citas agendadas.</p>';
+    </article>`).join("") || `<p class="empty-list">${query ? "No encontramos citas con esa búsqueda." : "Aún no hay citas agendadas."}</p>`;
 }
 
 async function loadCrudData() {

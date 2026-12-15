@@ -395,6 +395,28 @@ button { color: inherit; }
 .management-item-actions button { min-height: 34px; padding-inline: 12px; border-radius: 9px; transition: transform .2s ease, box-shadow .2s ease; }
 .management-item-actions button:hover { box-shadow: 0 4px 0 rgba(16,54,66,.1); transform: translateY(-2px); }
 .management-search input { height: 44px; }
+.management-search { gap: 8px; margin-bottom: 14px; font-size: 11px; }
+.management-search input { padding-left: 39px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23174A5B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E"), linear-gradient(180deg, #fff, #FBFCFA); background-position: 13px center, center; background-repeat: no-repeat; }
+.management-list { min-height: 88px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 16px; }
+.management-item { position: relative; overflow: hidden; padding: 17px; border-color: rgba(23,74,91,.1); border-radius: 16px; background: linear-gradient(145deg, #fff 10%, #F7F5ED 100%); box-shadow: 0 10px 22px rgba(16,54,66,.065), 0 4px 0 rgba(23,74,91,.035), inset 0 1px 0 #fff; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.management-item::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--color-cactus-dark), var(--color-tangerine)); content: ""; opacity: .72; }
+.management-item:hover { border-color: rgba(23,74,91,.2); box-shadow: 0 16px 28px rgba(16,54,66,.1), 0 5px 0 rgba(23,74,91,.04); transform: translateY(-3px); }
+.management-item p { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; line-height: 1.55; }
+.management-item p:first-child { margin-bottom: 8px; font-family: var(--font-heading); font-size: 14px; letter-spacing: -.02em; }
+.management-item-actions { gap: 9px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(23,74,91,.08); }
+.management-item-actions button { min-height: 35px; padding-inline: 13px; border-radius: 10px; box-shadow: 0 3px 0 rgba(16,54,66,.13); }
+.management-item-actions button[data-action^="edit"] { color: #fff; background: linear-gradient(135deg, var(--color-petrol), #286779); }
+.management-item-actions button[data-action^="delete"] { color: #8A4C3E; border: 1px solid rgba(164,78,61,.12); background: #FBEEE8; box-shadow: 0 3px 0 rgba(164,78,61,.09); }
+.management-item-actions button:active { box-shadow: none; transform: translateY(2px); }
+.appointment-status { display: inline-flex; min-height: 24px; align-items: center; padding: 2px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 9px; font-weight: 800; text-transform: capitalize; }
+.appointment-status.status-pendiente { color: #875D20; border-color: #F0DDB9; background: #FFF4D8; }
+.appointment-status.status-confirmada { color: #23634D; border-color: #C6E4D5; background: #E6F5EC; }
+.appointment-status.status-completada { color: #315C83; border-color: #D0E1F2; background: #EAF3FC; }
+.appointment-status.status-cancelada { color: #934B40; border-color: #F0D2CB; background: #FCECE8; }
+.empty-list { display: grid; min-height: 85px; place-items: center; padding: 15px; border: 1px dashed rgba(23,74,91,.2); border-radius: 14px; background: rgba(255,255,255,.5); text-align: center; line-height: 1.6; }
+.management-message { padding: 10px 14px; border: 1px solid rgba(141,170,115,.2); border-radius: 12px; background: rgba(236,246,226,.65); }
+.management-message.is-error { border-color: rgba(164,78,61,.18); background: rgba(252,236,232,.78); }
+.crud-tab:focus-visible, .crud-refresh:focus-visible, .management-item-actions button:focus-visible, .cancel-edit:focus-visible { outline: 3px solid rgba(141,170,115,.45); outline-offset: 3px; }
 
 @media (max-width: 680px) {
   .management-panel > summary { align-items: flex-start; flex-wrap: wrap; padding: 16px; font-size: 15px; }
@@ -407,6 +429,7 @@ button { color: inherit; }
   .management-card { padding: 15px; }
   .management-content { padding-inline: 14px; }
   .management-card:hover { transform: none; }
+  .management-item:hover { transform: none; }
   .management-form { gap: 12px; }
   .crud-tabs { flex-wrap: wrap; }
   .crud-refresh { margin-left: 0; }
