@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174A5B">
+  <meta name="description" content="Paseos seguros, felices y a la medida para perros y gatos. Conoce Paseando mascotas y reserva su próxima aventura.">
+  <title>Paseando mascotas | Cada paseo, una aventura</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23174A5B%22/%3E%3Ctext x=%2215%22 y=%2276%22 font-size=%2270%22%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body data-view="home">
+  <header class="site-header" id="inicio">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-contact">
+          <a href="tel:+573000000000"><span aria-hidden="true">☎</span> +57 300 000 0000</a>
+          <a href="mailto:hola@paseandomascotas.co"><span aria-hidden="true">✉</span> hola@paseandomascotas.co</a>
+        </div>
+        <p>Lun–Sáb · 7:00 a. m. – 7:00 p. m.</p>
+        <div class="topbar-social" aria-label="Redes sociales">
+          <a href="https://instagram.com" aria-label="Instagram">ig</a>
+          <a href="https://facebook.com" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="container nav-inner">
+        <a class="brand" href="#inicio" aria-label="Paseando mascotas, inicio">
+          <span class="brand-symbol" aria-hidden="true">&#128062;</span><span class="brand-wordmark">Paseando<br><small>MASCOTAS</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#planes">Planes</a>
+          <a href="#testimonios">Opiniones</a>
+          <a href="#gestion" data-view-link="crud">Formularios</a>
+          <a class="button button-small nav-cta" href="#reserva">Reservar paseo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Presentación">
+      <div class="hero-slides">
+        <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
+          <img class="hero-background" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=2000&q=85" alt="Perro disfrutando al aire libre" fetchpriority="high">
+          <div class="hero-shade"></div>
+          <div class="container hero-content">
+            <span class="eyebrow eyebrow-light">Paseos con cariño y propósito</span>
+            <h1>Más aire libre.<br><em>Más colitas felices.</em></h1>
+            <p>Un paseo pensado para su energía, su ritmo y esa personalidad que lo hace único.</p>
+            <a class="button button-primary" href="#reserva">Encuentra su paseo <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide="1" aria-hidden="true">
+          <img class="hero-background" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2000&q=85" alt="Gato curioso listo para explorar" loading="lazy">
+          <div class="hero-shade"></div>
+          <div class="container hero-content">
+            <span class="eyebrow eyebrow-light">También para bigotes curiosos</span>
+            <h2>Un mundo nuevo,<br><em>a su propio paso.</em></h2>
+            <p>Atención tranquila y paseos seguros para gatos que disfrutan explorar.</p>
+            <a class="button button-primary" href="#servicios">Conoce los servicios <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-slide="2" aria-hidden="true">
+          <img class="hero-background" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=2000&q=85" alt="Perro esperando su próximo paseo" loading="lazy">
+          <div class="hero-shade"></div>
+          <div class="container hero-content">
+            <span class="eyebrow eyebrow-light">Tu tranquilidad va con nosotros</span>
+            <h2>Su aventura diaria,<br><em>en buenas manos.</em></h2>
+            <p>Personas cuidadosas, rutas agradables y novedades al terminar cada paseo.</p>
+            <a class="button button-primary" href="#como-funciona">Así funciona <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <button class="slider-arrow slider-prev" type="button" aria-label="Diapositiva anterior">←</button>
+      <button class="slider-arrow slider-next" type="button" aria-label="Diapositiva siguiente">→</button>
+      <div class="slider-dots" role="tablist" aria-label="Elegir diapositiva">
+        <button class="slider-dot is-active" type="button" role="tab" aria-label="Diapositiva 1" aria-selected="true" data-go-to="0"></button>
+        <button class="slider-dot" type="button" role="tab" aria-label="Diapositiva 2" aria-selected="false" data-go-to="1"></button>
+        <button class="slider-dot" type="button" role="tab" aria-label="Diapositiva 3" aria-selected="false" data-go-to="2"></button>
+      </div>
+      <div class="hero-note"><span class="note-paw" aria-hidden="true">✦</span><span>Bienestar de cuatro patas,<br>en cada paso.</span></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Nuestros compromisos">
+      <div class="container trust-grid">
+        <p><span aria-hidden="true">✳</span> Paseos a su medida</p>
+        <p><span aria-hidden="true">♡</span> Cuidado con cariño</p>
+        <p><span aria-hidden="true">⌖</span> Rutas seguras</p>
+        <p><span aria-hidden="true">☼</span> Perros y gatos bienvenidos</p>
+      </div>
+    </section>
+
+    <section class="section services-section" id="servicios">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Un paseo para cada personalidad</span><h2>Pequeños pasos,<br><em>grandes aventuras.</em></h2></div>
+          <p>Desde explorar nuevos olores hasta quemar energía con amigos: tenemos una forma bonita de mover esas patitas.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card tilt-card"><div class="service-icon icon-peach" aria-hidden="true">🐕</div><span class="service-number">01</span><h3>Paseo individual</h3><p>Atención exclusiva, ruta flexible y mucho tiempo para olfatear.</p><div class="service-bottom"><span>30 min</span><strong>Desde $25.000</strong></div></article>
+          <article class="service-card tilt-card"><div class="service-icon icon-sage" aria-hidden="true">🐾</div><span class="service-number">02</span><h3>Paseo en grupo</h3><p>Un grupo pequeño para socializar, jugar y volver feliz a casa.</p><div class="service-bottom"><span>45 min</span><strong>Desde $18.000</strong></div></article>
+          <article class="service-card tilt-card"><div class="service-icon icon-blue" aria-hidden="true">🐈</div><span class="service-number">03</span><h3>Aventura gatuna</h3><p>Exploración pausada y segura para gatos curiosos y aventureros.</p><div class="service-bottom"><span>30 min</span><strong>Desde $22.000</strong></div></article>
+          <article class="service-card tilt-card"><div class="service-icon icon-yellow" aria-hidden="true">☀</div><span class="service-number">04</span><h3>Guardería por horas</h3><p>Compañía, juego y descanso mientras tienes el día ocupado.</p><div class="service-bottom"><span>Por hora</span><strong>Desde $20.000</strong></div></article>
+          <article class="service-card tilt-card"><div class="service-icon icon-lilac" aria-hidden="true">✦</div><span class="service-number">05</span><h3>Hábitos básicos</h3><p>Práctica amable de correa, paseo tranquilo y buenos modales.</p><div class="service-bottom"><span>45 min</span><strong>Desde $35.000</strong></div></article>
+          <article class="service-card tilt-card"><div class="service-icon icon-green" aria-hidden="true">↗</div><span class="service-number">06</span><h3>Ruta de exploración</h3><p>Un recorrido especial para descubrir parques y nuevos caminos.</p><div class="service-bottom"><span>60 min</span><strong>Desde $40.000</strong></div></article>
+        </div>
+        <p class="price-note">*Precios de referencia, sujetos a zona, tamaño y necesidades de cada mascota.</p>
+      </div>
+    </section>
+
+    <section class="section how-section" id="como-funciona">
+      <div class="container how-layout">
+        <div class="how-intro"><span class="eyebrow">Fácil desde el primer hola</span><h2>Así empieza<br><em>la aventura.</em></h2><p>Cuéntanos quién es tu compañero y armamos un paseo que le quede perfecto.</p><a class="text-link" href="#reserva">Hablemos de su paseo <span aria-hidden="true">→</span></a></div>
+        <div class="steps-list">
+          <article class="step-item"><span class="step-number">01</span><div><h3>Nos cuentas de él</h3><p>Su energía, sus gustos, su rutina y cualquier detalle que debamos saber.</p></div><span class="step-icon" aria-hidden="true">♡</span></article>
+          <article class="step-item"><span class="step-number">02</span><div><h3>Elegimos el plan</h3><p>Definimos juntos el tipo de paseo, la duración y la frecuencia ideal.</p></div><span class="step-icon" aria-hidden="true">⌖</span></article>
+          <article class="step-item"><span class="step-number">03</span><div><h3>¡A pasear!</h3><p>Un paseador de confianza llega a la hora acordada y salen a explorar.</p></div><span class="step-icon" aria-hidden="true">↗</span></article>
+          <article class="step-item"><span class="step-number">04</span><div><h3>Te contamos cómo le fue</h3><p>Al volver, compartimos novedades y los mejores momentos del recorrido.</p></div><span class="step-icon" aria-hidden="true">✳</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans-section" id="planes">
+      <div class="container">
+        <div class="section-heading centered-heading"><div><span class="eyebrow">Buenos hábitos, patitas felices</span><h2>El plan que va <em>a su ritmo.</em></h2></div><p>Elige cómo acompañar sus días. Todos nuestros paseos incluyen cuidado atento y una ruta segura.</p></div>
+        <div class="plans-grid">
+          <article class="plan-card tilt-card"><span class="plan-label">Para probar</span><h3>Básico</h3><p>Un respiro en medio de su rutina.</p><div class="plan-price"><strong>$25.000</strong><span>/ paseo</span></div><ul><li>30 minutos de paseo</li><li>Atención individual</li><li>Actualización al finalizar</li><li>Ruta en tu zona</li></ul><a class="button button-outline" href="#reserva">Elegir Básico</a></article>
+          <article class="plan-card plan-featured tilt-card"><span class="popular-badge">El favorito <span aria-hidden="true">✦</span></span><span class="plan-label">Para su semana</span><h3>Popular</h3><p>Más paseos, más momentos felices.</p><div class="plan-price"><strong>$110.000</strong><span>/ 5 paseos</span></div><ul><li>5 paseos de 30 minutos</li><li>Prioridad al reservar</li><li>Fotos de la aventura</li><li>Seguimiento de rutina</li></ul><a class="button button-primary" href="#reserva">Elegir Popular <span aria-hidden="true">→</span></a></article>
+          <article class="plan-card tilt-card"><span class="plan-label">Para cada día</span><h3>Premium</h3><p>Una rutina completa de bienestar.</p><div class="plan-price"><strong>$200.000</strong><span>/ 10 paseos</span></div><ul><li>10 paseos de 30 minutos</li><li>Flexibilidad de horarios</li><li>Fotos y reporte diario</li><li>Una visita de adaptación</li></ul><a class="button button-outline" href="#reserva">Elegir Premium</a></article>
+        </div>
+        <p class="price-note">Los planes se ajustan a la zona y necesidades de tu mascota. Pregúntanos por opciones para gatos.</p>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="testimonios">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Familias que ya salen a explorar</span><h2>Huellas de <em>felicidad.</em></h2></div><p>Lo que más nos gusta de cada paseo es saber que vuelven a casa con una historia nueva.</p></div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card tilt-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Milo volvió feliz desde el primer paseo. Me encanta recibir sus fotos y saber que está en buenas manos.”</blockquote><div class="reviewer"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Retrato de Laura" loading="lazy"><div><strong>Laura M.</strong><span>Humana de Milo 🐶</span></div></div></article>
+          <article class="testimonial-card testimonial-offset tilt-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Nube es tímida y tuvieron toda la paciencia del mundo. Ahora espera junto a la puerta cuando llega su paseadora.”</blockquote><div class="reviewer"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Retrato de Andrés" loading="lazy"><div><strong>Andrés R.</strong><span>Humano de Nube 🐈</span></div></div></article>
+          <article class="testimonial-card tilt-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Puntuales, cariñosos y muy atentos a sus necesidades. Encontramos justo la rutina que necesitaba Kira.”</blockquote><div class="reviewer"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&h=120&q=80" alt="Retrato de Camila" loading="lazy"><div><strong>Camila P.</strong><span>Humana de Kira 🐕</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section" id="preguntas">
+      <div class="container faq-layout">
+        <div class="faq-intro"><span class="eyebrow">Antes del primer paseo</span><h2>Buenas preguntas,<br><em>mejores paseos.</em></h2><p>Queremos que tú y tu compañero se sientan tranquilos desde el comienzo.</p><a class="text-link" href="#reserva">¿Tienes otra pregunta? Escríbenos <span aria-hidden="true">→</span></a></div>
+        <div class="faq-list">
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Pasean perros y gatos? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>¡Sí! Adaptamos el paseo y el acercamiento a la personalidad, experiencia y comodidad de cada animal.</p></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Puedo conocer al paseador antes? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>Claro. Podemos coordinar una visita de presentación para que se conozcan con calma antes del primer recorrido.</p></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Qué pasa si llueve? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>Revisamos el clima y priorizamos su bienestar. Si las condiciones no son adecuadas, acordamos reprogramar contigo.</p></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Qué debo preparar para el paseo? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>Su correa o arnés habitual y cualquier indicación importante. Cuéntanos sobre alergias, miedos o cuidados especiales.</p></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Cómo sé que ya terminó el paseo? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>Te enviaremos una actualización al finalizar, con detalles del recorrido y fotos cuando sea posible.</p></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false">¿Puedo cancelar o cambiar el horario? <span class="faq-toggle" aria-hidden="true">+</span></button></h3><div class="faq-answer"><p>Sí. Escríbenos con anticipación y coordinamos un nuevo horario según disponibilidad.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section section" id="reserva">
+      <div class="container booking-layout">
+        <div class="booking-copy"><span class="eyebrow eyebrow-light">Su próxima aventura comienza aquí</span><h2>Hagamos espacio<br>para <em>más paseos.</em></h2><p>Cuéntanos un poco sobre tu compañero. Nos pondremos en contacto para conocerle y encontrar el paseo ideal.</p><div class="booking-perk"><span aria-hidden="true">✳</span><p>Primera visita de adaptación<br><strong>sin costo al elegir un plan</strong></p></div><div class="booking-doodle" aria-hidden="true">🐾</div></div>
+        <form class="booking-form" id="booking-form">
+          <div class="form-heading"><h3>Cuéntanos de tu mascota</h3><p>Los campos con * son obligatorios.</p></div>
+          <div class="form-grid">
+            <label>Tu nombre *<input name="owner" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required></label>
+            <label>Teléfono *<input name="phone" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required></label>
+            <label>Correo electrónico *<input name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+            <label>Nombre de tu mascota *<input name="petName" type="text" placeholder="Su nombre" required></label>
+            <label>¿Quién es tu compañero? *<select name="petType" required><option value="">Selecciona</option><option>Perro</option><option>Gato</option></select></label>
+            <label>Tamaño<select name="size"><option value="">Selecciona</option><option>Pequeño</option><option>Mediano</option><option>Grande</option><option>No aplica</option></select></label>
+            <label>Fecha ideal *<input name="date" type="date" required></label>
+            <label>Hora ideal *<input name="time" type="time" required></label>
+            <label class="form-wide">Servicio que te interesa *<select name="service" required><option value="">Selecciona un servicio</option><option>Paseo individual</option><option>Paseo en grupo</option><option>Aventura gatuna</option><option>Guardería por horas</option><option>Hábitos básicos</option><option>Ruta de exploración</option><option>Quiero que me asesoren</option></select></label>
+            <label class="form-wide">¿Algo más que debamos saber?<textarea name="comments" rows="3" placeholder="Cuéntanos sobre su personalidad, rutina o cuidados especiales"></textarea></label>
+          </div>
+          <label class="consent-label"><input type="checkbox" name="consent" required><span>Acepto que me contacten para coordinar esta solicitud.</span></label>
+          <button class="button button-primary submit-button" type="submit">Solicitar un paseo <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="form-privacy">Tus datos se usarán únicamente para responder esta solicitud.</p>
+        </form>
+      </div>
+    </section>
+    <section class="management-section section" id="gestion" hidden>
+      <div class="container">
+        <details class="management-panel" open>
+          <summary>Gestión de paseadores, mascotas y citas <span>Panel CRUD</span></summary>
+          <div class="management-content">
+            <div class="management-toolbar">
+              <p class="management-intro">Crea, consulta, edita y elimina registros. Los cambios se guardan en la base de datos.</p>
+              <button class="button button-outline" id="volverSitio" type="button">Volver al sitio</button>
+            </div>
+            <div class="crud-tabs" role="tablist" aria-label="Vistas de gestión">
+              <button class="crud-tab is-active" id="tabRegistrar" type="button" role="tab" aria-selected="true" aria-controls="registrarPanel" data-crud-tab="registrar">Registrar</button>
+              <button class="crud-tab" id="tabConsultar" type="button" role="tab" aria-selected="false" aria-controls="consultarPanel" data-crud-tab="consultar">Consultar registros</button>
+              <button class="crud-refresh" id="refrescarCrud" type="button">Actualizar lista</button>
+            </div>
+            <div class="crud-panel" id="registrarPanel" role="tabpanel" aria-labelledby="tabRegistrar">
+            <div class="management-grid">
+              <article class="management-card">
+                <h3>Paseadores</h3>
+                <form id="formPaseador" class="management-form">
+                  <input id="paseadorId" type="hidden">
+                  <label>Nombre<input id="paseadorNombre" name="nombre" autocomplete="name" required></label>
+                  <label>Teléfono<input id="paseadorTelefono" name="telefono" type="tel" autocomplete="tel" required></label>
+                  <label>Zona<input id="paseadorZona" name="zona" required></label>
+                  <label>Precio por paseo<input id="paseadorPrecio" name="precio" type="number" min="1" step="1" required></label>
+                  <div class="management-actions"><button class="button button-primary" id="btnPaseador" type="submit">Guardar paseador</button><button class="cancel-edit" id="cancelarPaseador" type="button" hidden>Cancelar edición</button></div>
+                </form>
+              </article>
+              <article class="management-card">
+                <h3>Mascotas</h3>
+                <form id="formMascota" class="management-form">
+                  <input id="mascotaId" type="hidden">
+                  <label>Nombre<input id="mascotaNombre" name="nombre" autocomplete="off" required></label>
+                  <label>Raza<input id="mascotaRaza" name="raza" required></label>
+                  <label>Edad<input id="mascotaEdad" name="edad" type="number" min="0" step="1" required></label>
+                  <label>Dueño<input id="mascotaDueno" name="dueno" autocomplete="name" required></label>
+                  <div class="management-actions"><button class="button button-primary" id="btnMascota" type="submit">Guardar mascota</button><button class="cancel-edit" id="cancelarMascota" type="button" hidden>Cancelar edición</button></div>
+                </form>
+              </article>
+              <article class="management-card management-card-wide">
+                <h3>Citas</h3>
+                <form id="formCita" class="management-form management-form-appointment">
+                  <input id="citaId" type="hidden">
+                  <label>Mascota<select id="citaMascota" name="mascota_id" required><option value="">Selecciona una mascota</option></select></label>
+                  <label>Paseador<select id="citaPaseador" name="paseador_id" required><option value="">Selecciona un paseador</option></select></label>
+                  <label>Fecha<input id="citaFecha" name="fecha" type="date" required></label>
+                  <label>Estado<select id="citaEstado" name="estado" required><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="completada">Completada</option><option value="cancelada">Cancelada</option></select></label>
+                  <div class="management-actions"><button class="button button-primary" id="btnCita" type="submit">Agendar cita</button><button class="cancel-edit" id="cancelarCita" type="button" hidden>Cancelar edición</button></div>
+                </form>
+              </article>
+            </div>
+            </div>
+            <div class="crud-panel" id="consultarPanel" role="tabpanel" aria-labelledby="tabConsultar" hidden>
+              <div class="management-grid">
+                <article class="management-card">
+                  <h3>Paseadores registrados</h3>
+                  <label class="management-search">Buscar paseador<input id="buscarPaseadores" type="search" placeholder="Nombre, zona o teléfono"></label>
+                  <div id="paseadores" class="management-list" aria-live="polite"></div>
+                </article>
+                <article class="management-card">
+                  <h3>Mascotas registradas</h3>
+                  <label class="management-search">Buscar mascota<input id="buscarMascotas" type="search" placeholder="Nombre, raza o dueño"></label>
+                  <div id="mascotas" class="management-list" aria-live="polite"></div>
+                </article>
+                <article class="management-card management-card-wide">
+                  <h3>Citas registradas</h3>
+                  <label class="management-search">Buscar cita<input id="buscarCitas" type="search" placeholder="Mascota, paseador, fecha o estado"></label>
+                  <div id="citas" class="management-list management-list-appointments" aria-live="polite"></div>
+                </article>
+              </div>
+            </div>
+            <p class="management-message" id="crudMessage" role="status" aria-live="polite"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a href="#inicio" aria-label="Paseando mascotas, inicio"><span class="brand-symbol" aria-hidden="true">&#128062;</span><span class="brand-wordmark">Paseando<br><small>MASCOTAS</small></span></a><p>Cada paseo, una aventura<br>para sus patas.</p></div>
+      <div class="footer-links"><h2>Explora</h2><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#testimonios">Opiniones</a><a href="#preguntas">Preguntas frecuentes</a></div>
+      <div class="footer-links"><h2>Hablemos</h2><a href="tel:+573000000000">+57 300 000 0000</a><a href="mailto:hola@paseandomascotas.co">hola@paseandomascotas.co</a><p>Lun–Sáb · 7:00 a. m. – 7:00 p. m.</p></div>
+      <a class="back-top" href="#inicio" aria-label="Volver al inicio">↑</a>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year"></span> Paseando mascotas. Hecho con cariño y muchas huellitas.</p><p>Perros y gatos, todos bienvenidos.</p></div>
+  </footer>
+</body>
+</html>
+
