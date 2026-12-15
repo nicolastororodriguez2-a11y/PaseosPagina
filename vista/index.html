@@ -169,28 +169,35 @@
       </div>
     </section>
 
-    <section class="booking-section section" id="reserva">
-      <div class="container booking-layout">
-        <div class="booking-copy"><span class="eyebrow eyebrow-light">Su próxima aventura comienza aquí</span><h2>Hagamos espacio<br>para <em>más paseos.</em></h2><p>Cuéntanos un poco sobre tu compañero. Nos pondremos en contacto para conocerle y encontrar el paseo ideal.</p><div class="booking-perk"><span aria-hidden="true">✳</span><p>Primera visita de adaptación<br><strong>sin costo al elegir un plan</strong></p></div><div class="booking-doodle" aria-hidden="true">🐾</div></div>
-        <form class="booking-form" id="booking-form">
-          <div class="form-heading"><h3>Cuéntanos de tu mascota</h3><p>Los campos con * son obligatorios.</p></div>
-          <div class="form-grid">
-            <label>Tu nombre *<input name="owner" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required></label>
-            <label>Teléfono *<input name="phone" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required></label>
-            <label>Correo electrónico *<input name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
-            <label>Nombre de tu mascota *<input name="petName" type="text" placeholder="Su nombre" required></label>
-            <label>¿Quién es tu compañero? *<select name="petType" required><option value="">Selecciona</option><option>Perro</option><option>Gato</option></select></label>
-            <label>Tamaño<select name="size"><option value="">Selecciona</option><option>Pequeño</option><option>Mediano</option><option>Grande</option><option>No aplica</option></select></label>
-            <label>Fecha ideal *<input name="date" type="date" required></label>
-            <label>Hora ideal *<input name="time" type="time" required></label>
-            <label class="form-wide">Servicio que te interesa *<select name="service" required><option value="">Selecciona un servicio</option><option>Paseo individual</option><option>Paseo en grupo</option><option>Aventura gatuna</option><option>Guardería por horas</option><option>Hábitos básicos</option><option>Ruta de exploración</option><option>Quiero que me asesoren</option></select></label>
-            <label class="form-wide">¿Algo más que debamos saber?<textarea name="comments" rows="3" placeholder="Cuéntanos sobre su personalidad, rutina o cuidados especiales"></textarea></label>
+    <section class="assistant-section section" id="reserva">
+      <div class="container assistant-layout">
+        <div class="assistant-copy">
+          <span class="eyebrow">Estamos para ayudarte</span>
+          <h2>El paseo ideal empieza con <em>una pregunta.</em></h2>
+          <p>Consulta precios, servicios para perros y gatos, preparación del paseo y más. Nuestro asistente te orienta al instante.</p>
+          <div class="assistant-note"><span aria-hidden="true">✳</span><p>Respuestas rápidas y claras<br><strong>sin llenar formularios</strong></p></div>
+        </div>
+        <section class="assistant-card" id="asistente" aria-label="Asistente de Paseando mascotas">
+          <header class="assistant-header">
+            <span class="assistant-avatar" aria-hidden="true">🐾</span>
+            <div><strong>Asistente Paseando</strong><span>En línea · Respuesta inmediata</span></div>
+            <span class="assistant-status" aria-label="En línea"></span>
+          </header>
+          <div class="assistant-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="chat-message chat-message-bot">¡Hola! Soy el asistente de Paseando mascotas. ¿Qué te gustaría saber?</div>
           </div>
-          <label class="consent-label"><input type="checkbox" name="consent" required><span>Acepto que me contacten para coordinar esta solicitud.</span></label>
-          <button class="button button-primary submit-button" type="submit">Solicitar un paseo <span aria-hidden="true">→</span></button>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-          <p class="form-privacy">Tus datos se usarán únicamente para responder esta solicitud.</p>
-        </form>
+          <div class="assistant-suggestions" aria-label="Preguntas frecuentes">
+            <button type="button" data-chat-prompt="¿Cuáles son los precios?">Precios</button>
+            <button type="button" data-chat-prompt="¿Pasean gatos?">Paseos para gatos</button>
+            <button type="button" data-chat-prompt="¿Cómo puedo reservar?">Reservar</button>
+          </div>
+          <form class="assistant-form" id="chatForm">
+            <label class="visually-hidden" for="chatInput">Escribe tu pregunta</label>
+            <input id="chatInput" name="message" type="text" maxlength="240" placeholder="Escribe tu pregunta…" autocomplete="off" required>
+            <button class="assistant-send" type="submit" aria-label="Enviar pregunta"><span aria-hidden="true">➤</span></button>
+          </form>
+          <p class="assistant-caption">Asistente informativo · También puedes llamarnos al <a href="tel:+573000000000">+57 300 000 0000</a></p>
+        </section>
       </div>
     </section>
     <section class="management-section section" id="gestion" hidden>

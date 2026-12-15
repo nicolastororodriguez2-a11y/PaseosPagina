@@ -137,34 +137,70 @@ document.querySelectorAll(".faq-question").forEach((question) => {
   });
 });
 
-// Fecha mínima: hoy. El formulario prepara un correo con los datos de la reserva.
-const bookingForm = document.getElementById("booking-form");
-const dateInput = bookingForm.elements.date;
+// Evita seleccionar fechas pasadas al registrar una cita.
+const dateInput = document.getElementById("citaFecha");
 const today = new Date();
 dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-document.getElementById("citaFecha").min = dateInput.min;
 
-bookingForm.addEventListener("submit", (event) => {
+// Asistente guiado: responde preguntas comunes sin enviar datos fuera del sitio.
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
+function normalizeChatText(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+}
+
+function getAssistantReply(message) {
+  const query = normalizeChatText(message);
+  if (/precio|precios|cuesta|valor|plan|tarifa/.test(query)) {
+    return "El paseo individual de 30 minutos cuesta $25.000. También tenemos un plan Popular de 5 paseos por $110.000 y uno Premium de 10 paseos por $200.000. Los precios pueden variar según la zona.";
+  }
+  if (/gato|gata|felin|michi/.test(query)) {
+    return "¡Sí, también acompañamos gatos! Adaptamos cada visita a su carácter y comodidad; puede ser una exploración segura o compañía y juego en casa.";
+  }
+  if (/lluvia|llueve|clima|tormenta/.test(query)) {
+    return "Si el clima no es adecuado, priorizamos la seguridad de tu mascota y coordinamos contigo un cambio de horario.";
+  }
+  if (/prepar|llevar|correa|arnes|necesit/.test(query)) {
+    return "Prepara su correa o arnés habitual y cuéntanos si tiene alergias, miedos o cuidados especiales. Así adaptamos el paseo a su rutina.";
+  }
+  if (/cancel|cambiar|reprogram|mover la cita/.test(query)) {
+    return "Puedes solicitar un cambio con anticipación. Llámanos al +57 300 000 0000 y coordinamos según la disponibilidad.";
+  }
+  if (/reserv|agend|dispon|cita|horario|contact/.test(query)) {
+    return "Para confirmar horarios y reservar, comunícate con nosotros al +57 300 000 0000 o escribe a hola@paseandomascotas.co.";
+  }
+  if (/servicio|individual|grupo|guarderia|entren|paseo/.test(query)) {
+    return "Ofrecemos paseos individuales y grupales, visitas para gatos, guardería por horas y hábitos básicos. Cuéntame qué necesita tu mascota y te recomiendo una opción.";
+  }
+  return "Puedo ayudarte con precios, servicios, paseos para gatos, qué preparar o cómo reservar. Prueba una de esas preguntas y te oriento.";
+}
+
+function addChatMessage(text, sender = "bot") {
+  const message = document.createElement("div");
+  message.className = `chat-message ${sender === "user" ? "chat-message-user" : "chat-message-bot"}`;
+  message.textContent = text;
+  chatMessages.append(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function answerChat(message) {
+  const cleanMessage = message.trim();
+  if (!cleanMessage) return;
+  addChatMessage(cleanMessage, "user");
+  addChatMessage(getAssistantReply(cleanMessage));
+}
+
+chatForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!bookingForm.reportValidity()) return;
+  answerChat(chatInput.value);
+  chatInput.value = "";
+  chatInput.focus();
+});
 
-  const data = new FormData(bookingForm);
-  const owner = data.get("owner").trim();
-  const details = [
-    `Nombre: ${owner}`,
-    `Teléfono: ${data.get("phone")}`,
-    `Correo: ${data.get("email")}`,
-    `Mascota: ${data.get("petName")} (${data.get("petType")})`,
-    `Tamaño: ${data.get("size") || "Sin especificar"}`,
-    `Fecha: ${data.get("date")}`,
-    `Hora: ${data.get("time")}`,
-    `Servicio: ${data.get("service")}`,
-    `Comentarios: ${data.get("comments") || "Sin comentarios"}`
-  ].join("\n");
-  const subject = encodeURIComponent(`Solicitud de paseo para ${data.get("petName")}`);
-  const body = encodeURIComponent(details);
-  document.getElementById("form-message").textContent = `Gracias, ${owner}. Se abrirá tu correo para que envíes la solicitud.`;
-  window.location.href = `mailto:hola@paseandomascotas.co?subject=${subject}&body=${body}`;
+document.querySelectorAll("[data-chat-prompt]").forEach((button) => {
+  button.addEventListener("click", () => answerChat(button.dataset.chatPrompt));
 });
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
